@@ -80,3 +80,27 @@ async def db_handler(_: Request, exc: SQLAlchemyError):
 async def unhandled_handler(_: Request, exc: Exception):
     log.exception("Unhandled error")
     return JSONResponse(status_code=500, content={"detail": "Internal server error."})
+# --------------------------------------------------
+# Homepage Endpoint
+# --------------------------------------------------
+
+@app.get("/", tags=["System"])
+async def home():
+    return {
+        "message": "Pandemic Early Warning System API",
+        "status": "online",
+        "documentation": "/docs",
+        "health": "/health"
+    }
+
+
+# --------------------------------------------------
+# Health Check Endpoint
+# --------------------------------------------------
+
+@app.get("/health", tags=["System"])
+async def health():
+    return {
+        "status": "healthy",
+        "service": "Pandemic Early Warning System"
+    }
