@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; font-family: Inter, "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, Roboto, sans-serif; }
+  body { font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  select option { background-color: #111a42; color: #e2e8f0; }
+}
+
+@layer components {
+  .card { @apply relative rounded-2xl border border-white/10 bg-white/[0.045] shadow-card backdrop-blur-md
+          transition duration-300 ease-out; }
+  /* hovered / focused card sits above its neighbours so chart tooltips are never hidden behind them */
+  .card:hover, .card:focus-within { @apply z-10; }
+  @media (hover: hover) {
+    .card:hover { @apply -translate-y-0.5 border-indigo-400/30 shadow-lift; }
+  }
+  .card-pad { @apply p-4 sm:p-5; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition duration-200
+          active:scale-[.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60
+          disabled:pointer-events-none disabled:opacity-40; }
+  .btn-primary { @apply btn bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-900/40
+          hover:-translate-y-px hover:shadow-indigo-500/40 hover:brightness-110; }
+  .btn-secondary { @apply btn border border-white/10 bg-white/5 text-slate-200 hover:-translate-y-px hover:border-indigo-400/40 hover:bg-white/10; }
+  .btn-danger { @apply btn border border-red-400/30 bg-red-500/10 text-red-300 hover:bg-red-500/20; }
+  .btn-ghost { @apply btn text-slate-300 hover:bg-white/10 hover:text-white; }
+
+  .input { @apply w-full rounded-xl border border-white/10 bg-navy-950/60 px-3 py-2 text-sm text-slate-100 placeholder-slate-500
+          transition duration-200 hover:border-white/20 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/25; }
+  .label { @apply mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+  .th { @apply whitespace-nowrap px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+  .td { @apply px-3 py-2.5 text-sm text-slate-300; }
+
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-white/[0.06]; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent; }
+
+  .gradient-text { @apply bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent; }
+}
+
+/* thin scrollbars */
+.scroll-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #334170; border-radius: 8px; }
+
+input[type="file"]::file-selector-button {
+  margin-right: .75rem; border: 0; border-radius: .5rem; padding: .3rem .75rem; cursor: pointer;
+  background: rgba(99,102,241,.25); color: #e0e7ff; font-weight: 500;
+}
+
+/* charts draw no focus box on click, keyboard users still get one */
+.recharts-wrapper :focus:not(:focus-visible) { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
